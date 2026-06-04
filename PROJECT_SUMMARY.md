@@ -7,6 +7,7 @@ This is a full-stack personal portfolio website built to showcase your projects 
 ## Technology Stack
 
 ### Frontend
+
 - **Framework**: React.js 18
 - **Language**: JavaScript
 - **Styling**: CSS3
@@ -18,6 +19,7 @@ This is a full-stack personal portfolio website built to showcase your projects 
   - Contact form with validation
 
 ### Backend
+
 - **Runtime**: Node.js
 - **Framework**: Express.js
 - **Database**: MongoDB with Mongoose
@@ -29,6 +31,7 @@ This is a full-stack personal portfolio website built to showcase your projects 
   - Environmental configuration
 
 ### Database
+
 - **Primary**: MongoDB (NoSQL)
 - **Host**: MongoDB Atlas (Cloud)
 - **Collections**: Projects, Skills, Contacts
@@ -104,29 +107,34 @@ portfolio-website/
 ## Key Features
 
 ### 1. **Project Showcase**
+
 - Display portfolio projects with images, descriptions, and technologies
 - Links to live demos and GitHub repositories
 - Featured projects highlighting
 - Filter by category
 
 ### 2. **Skills Management**
+
 - Organize skills by category (Frontend, Backend, Database, Tools, Languages)
 - Proficiency levels (Beginner, Intermediate, Advanced, Expert)
 - Easy to update and manage
 
 ### 3. **Contact Form**
+
 - Collect visitor inquiries
 - Email notifications
 - Admin dashboard for managing messages
 - Message status tracking
 
 ### 4. **Responsive Design**
+
 - Mobile-first approach
 - Breakpoints for tablets and desktops
 - Smooth animations and transitions
 - Modern UI components
 
 ### 5. **Admin Panel**
+
 - Add/Edit/Delete projects
 - Manage skills
 - View contact messages
@@ -161,6 +169,7 @@ React State/Display
 ## Database Schema
 
 ### Projects Collection
+
 ```javascript
 {
   title: String,           // Project name
@@ -177,6 +186,7 @@ React State/Display
 ```
 
 ### Skills Collection
+
 ```javascript
 {
   name: String,           // Skill name
@@ -189,6 +199,7 @@ React State/Display
 ```
 
 ### Contacts Collection
+
 ```javascript
 {
   name: String,           // Visitor name
@@ -206,29 +217,30 @@ React State/Display
 
 ### RESTful Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/projects` | Get all projects |
-| GET | `/api/projects/:id` | Get single project |
-| POST | `/api/projects` | Create project |
-| PUT | `/api/projects/:id` | Update project |
-| DELETE | `/api/projects/:id` | Delete project |
-| GET | `/api/skills` | Get all skills |
-| GET | `/api/skills/category/:category` | Get skills by category |
-| POST | `/api/skills` | Create skill |
-| PUT | `/api/skills/:id` | Update skill |
-| DELETE | `/api/skills/:id` | Delete skill |
-| POST | `/api/contact` | Submit contact form |
-| GET | `/api/contact` | Get all messages (admin) |
-| PUT | `/api/contact/:id` | Update message status |
-| DELETE | `/api/contact/:id` | Delete message |
-| GET | `/api/health` | Server health check |
+| Method | Endpoint                         | Description              |
+| ------ | -------------------------------- | ------------------------ |
+| GET    | `/api/projects`                  | Get all projects         |
+| GET    | `/api/projects/:id`              | Get single project       |
+| POST   | `/api/projects`                  | Create project           |
+| PUT    | `/api/projects/:id`              | Update project           |
+| DELETE | `/api/projects/:id`              | Delete project           |
+| GET    | `/api/skills`                    | Get all skills           |
+| GET    | `/api/skills/category/:category` | Get skills by category   |
+| POST   | `/api/skills`                    | Create skill             |
+| PUT    | `/api/skills/:id`                | Update skill             |
+| DELETE | `/api/skills/:id`                | Delete skill             |
+| POST   | `/api/contact`                   | Submit contact form      |
+| GET    | `/api/contact`                   | Get all messages (admin) |
+| PUT    | `/api/contact/:id`               | Update message status    |
+| DELETE | `/api/contact/:id`               | Delete message           |
+| GET    | `/api/health`                    | Server health check      |
 
 ---
 
 ## Development Workflow
 
 ### 1. Local Development
+
 ```bash
 # Terminal 1 - Backend
 cd backend
@@ -242,6 +254,7 @@ npm start
 ```
 
 ### 2. Making Changes
+
 - Edit frontend components in `src/components/`
 - Modify backend routes in `backend/routes/`
 - Update database models in `backend/models/`
@@ -249,6 +262,7 @@ npm start
 - Backend needs restart for server.js changes
 
 ### 3. Database Updates
+
 ```bash
 # Add sample data
 cd backend
@@ -263,6 +277,7 @@ POST /api/projects { title, description, ... }
 ## Deployment
 
 ### Frontend Deployment Options
+
 1. **Vercel** (Recommended)
    - Automatic deployments from GitHub
    - Free tier available
@@ -278,6 +293,7 @@ POST /api/projects { title, description, ... }
    - Limited to static sites
 
 ### Backend Deployment Options
+
 1. **Heroku**
    - Includes free tier (limited)
    - One-click deployment
@@ -323,18 +339,21 @@ POST /api/projects { title, description, ... }
 ## Performance Optimization
 
 ### Frontend
+
 - Code splitting with React.lazy
 - Image optimization
 - Minification & compression
 - Caching strategies
 
 ### Backend
+
 - Database indexing
 - Query optimization
 - Response caching
 - Gzip compression
 
 ### Database
+
 - Proper indexing
 - Query optimization
 - Connection pooling
@@ -344,6 +363,7 @@ POST /api/projects { title, description, ... }
 ## Common Tasks
 
 ### Add a New Project
+
 ```javascript
 // Via API
 POST /api/projects
@@ -357,6 +377,7 @@ POST /api/projects
 ```
 
 ### Add a New Skill
+
 ```javascript
 POST /api/skills
 {
@@ -367,21 +388,23 @@ POST /api/skills
 ```
 
 ### Update Your Info
+
 Edit `frontend/src/components/Hero.js`
 
 ### Customize Styling
+
 Edit `frontend/src/index.css` (CSS variables at top)
 
 ---
 
 ## Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| Can't connect to MongoDB | Check connection string and IP whitelist |
-| CORS errors | Verify FRONTEND_URL in backend .env |
-| Components not updating | Clear browser cache and restart dev server |
-| Port already in use | Kill process or change port in .env |
+| Issue                      | Solution                                   |
+| -------------------------- | ------------------------------------------ |
+| Can't connect to MongoDB   | Check connection string and IP whitelist   |
+| CORS errors                | Verify FRONTEND_URL in backend .env        |
+| Components not updating    | Clear browser cache and restart dev server |
+| Port already in use        | Kill process or change port in .env        |
 | Dependencies won't install | Clear npm cache: `npm cache clean --force` |
 
 ---
@@ -412,12 +435,14 @@ Edit `frontend/src/index.css` (CSS variables at top)
 ## Support & Maintenance
 
 ### Regular Maintenance
+
 - Update dependencies: `npm update`
 - Check security: `npm audit`
 - Monitor logs in production
 - Backup database regularly
 
 ### Monitoring
+
 - Use MongoDB Atlas dashboard
 - Check Heroku/Vercel logs
 - Set up error tracking (Sentry)
@@ -434,6 +459,7 @@ MIT License - Free to use and modify
 ## Notes for Internship Submission
 
 This portfolio demonstrates:
+
 - ✅ Full-stack development capability
 - ✅ Frontend: React.js with modern UI
 - ✅ Backend: Node.js with Express

@@ -3,6 +3,7 @@
 Verify that your portfolio website is working correctly.
 
 ## Prerequisites
+
 - Backend running on `http://localhost:5000`
 - Frontend running on `http://localhost:3000`
 - MongoDB connected and seeded with sample data
@@ -14,11 +15,13 @@ Verify that your portfolio website is working correctly.
 ### 1. Test API Health
 
 **Using Browser:**
+
 ```
 http://localhost:5000/api/health
 ```
 
 **Expected Response:**
+
 ```json
 {
   "success": true,
@@ -30,15 +33,18 @@ http://localhost:5000/api/health
 ### 2. Test Projects Endpoint
 
 **Using cURL:**
+
 ```bash
 curl http://localhost:5000/api/projects
 ```
 
 **Expected Response:**
+
 - Status: 200
 - Array of projects with fields: `title`, `description`, `technologies`, etc.
 
 **Using Postman:**
+
 - Set Method: GET
 - URL: `http://localhost:5000/api/projects`
 - Click Send
@@ -50,6 +56,7 @@ curl http://localhost:5000/api/skills
 ```
 
 **Expected Response:**
+
 - Array of skills with `name`, `category`, `proficiency`
 
 ### 4. Test Contact Form Submission
@@ -66,6 +73,7 @@ curl -X POST http://localhost:5000/api/contact \
 ```
 
 **Expected Response:**
+
 ```json
 {
   "success": true,
@@ -97,12 +105,14 @@ curl -X POST http://localhost:5000/api/projects \
 ```
 
 **Expected Response:**
+
 - Status: 201 (Created)
 - New project object with ID
 
 ### 6. Test Database Connection
 
 Check backend logs for:
+
 ```
 ✅ Server running on port 5000
 🌍 Environment: development
@@ -118,6 +128,7 @@ MongoDB connected: cluster...
 **Visit:** `http://localhost:3000`
 
 **Expected Results:**
+
 - ✅ Page loads without errors
 - ✅ Navigation bar visible at top
 - ✅ Hero section displays
@@ -126,6 +137,7 @@ MongoDB connected: cluster...
 ### 2. Test Navigation
 
 **Click each nav link:**
+
 - Home → Scrolls to hero
 - Projects → Scrolls to projects section
 - Skills → Scrolls to skills section
@@ -134,6 +146,7 @@ MongoDB connected: cluster...
 ### 3. Test Projects Section
 
 **Expected:**
+
 - ✅ Projects display in grid
 - ✅ Project cards show title, description
 - ✅ Technology tags visible
@@ -143,6 +156,7 @@ MongoDB connected: cluster...
 ### 4. Test Skills Section
 
 **Expected:**
+
 - ✅ Skills grouped by category
 - ✅ Each skill shows proficiency level
 - ✅ Cards display nicely
@@ -151,6 +165,7 @@ MongoDB connected: cluster...
 ### 5. Test Contact Form
 
 **Steps:**
+
 1. Scroll to contact section
 2. Fill in all fields:
    - Name: "John Test"
@@ -160,6 +175,7 @@ MongoDB connected: cluster...
 3. Click "Send Message"
 
 **Expected:**
+
 - ✅ Button shows "Sending..." state
 - ✅ Form clears after submission
 - ✅ Success message appears
@@ -168,6 +184,7 @@ MongoDB connected: cluster...
 ### 6. Test Responsive Design
 
 **Mobile View (F12 → Toggle device):**
+
 - ✅ Navigation adapts to mobile
 - ✅ Projects stack into single column
 - ✅ Form is readable on small screens
@@ -175,37 +192,44 @@ MongoDB connected: cluster...
 - ✅ Images scale properly
 
 **Tablet View (768px):**
+
 - ✅ Layout adjusts for tablet
 - ✅ Two-column grid for projects
 - ✅ Readable navigation
 
 **Desktop View (1200px+):**
+
 - ✅ Multi-column grid works
 - ✅ Proper spacing and alignment
 
 ### 7. Test API Communication
 
 **Open Browser DevTools (F12):**
+
 1. Go to Network tab
 2. Visit each section
 3. Check API calls:
 
 **Expected calls:**
+
 - `GET /api/projects` - Should return projects
 - `GET /api/skills` - Should return skills
 
 **Expected responses:**
+
 - Status: 200
 - Response body contains data
 
 ### 8. Test Error Handling
 
 **Simulate backend down:**
+
 1. Stop backend server
 2. Refresh frontend
 3. **Expected:** Graceful error message, not crash
 
 **Test invalid input:**
+
 1. Try submitting contact form with invalid email
 2. **Expected:** Form validation prevents submission
 
@@ -216,6 +240,7 @@ MongoDB connected: cluster...
 ### 1. Verify Sample Data
 
 **In MongoDB Atlas dashboard:**
+
 1. Go to Collections
 2. Check `portfolio.projects` - Should have 5 projects
 3. Check `portfolio.skills` - Should have 20 skills
@@ -224,6 +249,7 @@ MongoDB connected: cluster...
 ### 2. Verify Data Integrity
 
 **Requirements:**
+
 - All projects have required fields
 - All skills have category and proficiency
 - Contact messages have all fields
@@ -231,6 +257,7 @@ MongoDB connected: cluster...
 ### 3. Test Data Persistence
 
 **Steps:**
+
 1. Submit contact form
 2. Refresh page
 3. Check database
@@ -243,11 +270,13 @@ MongoDB connected: cluster...
 ### 1. Page Load Speed
 
 **Using Chrome DevTools:**
+
 1. F12 → Lighthouse tab
 2. Click "Analyze page load"
 3. **Target Score:** > 80 performance
 
 **Acceptable metrics:**
+
 - First Contentful Paint (FCP): < 1.5s
 - Largest Contentful Paint (LCP): < 2.5s
 - Cumulative Layout Shift (CLS): < 0.1
@@ -255,6 +284,7 @@ MongoDB connected: cluster...
 ### 2. API Response Time
 
 **Measure with cURL:**
+
 ```bash
 time curl http://localhost:5000/api/projects
 ```
@@ -264,6 +294,7 @@ time curl http://localhost:5000/api/projects
 ### 3. Memory Usage
 
 **Backend:**
+
 1. `node --expose-gc server.js`
 2. Monitor memory in Chrome DevTools
 
@@ -276,6 +307,7 @@ time curl http://localhost:5000/api/projects
 ### 1. Test CORS
 
 **Expected:**
+
 - Frontend can fetch from backend
 - Other origins are blocked
 - Credentials handled properly
@@ -283,6 +315,7 @@ time curl http://localhost:5000/api/projects
 ### 2. Test Input Validation
 
 **Try invalid inputs:**
+
 - Empty fields in contact form
 - Invalid email format
 - Very long text
@@ -293,6 +326,7 @@ time curl http://localhost:5000/api/projects
 ### 3. Test Environment Variables
 
 **Verify:**
+
 - `.env` files not exposed in public
 - Sensitive data not in console logs
 - API keys not visible in frontend code
@@ -300,6 +334,7 @@ time curl http://localhost:5000/api/projects
 ### 4. Test Rate Limiting
 
 **Expected (after implementation):**
+
 - Multiple rapid requests blocked
 - Proper error messages
 
@@ -309,16 +344,17 @@ time curl http://localhost:5000/api/projects
 
 ### Test Browsers
 
-| Browser | Version | Status |
-|---------|---------|--------|
-| Chrome | Latest | ✅ |
-| Firefox | Latest | ✅ |
-| Safari | Latest | ✅ |
-| Edge | Latest | ✅ |
-| Mobile Safari | Latest | ✅ |
-| Mobile Chrome | Latest | ✅ |
+| Browser       | Version | Status |
+| ------------- | ------- | ------ |
+| Chrome        | Latest  | ✅     |
+| Firefox       | Latest  | ✅     |
+| Safari        | Latest  | ✅     |
+| Edge          | Latest  | ✅     |
+| Mobile Safari | Latest  | ✅     |
+| Mobile Chrome | Latest  | ✅     |
 
 ### Known Issues (if any)
+
 - None yet!
 
 ---
@@ -346,6 +382,7 @@ time curl http://localhost:5000/api/projects
 ## User Acceptance Testing
 
 ### Scenario 1: First Time Visitor
+
 1. Load website
 2. Browse projects
 3. View skills
@@ -353,6 +390,7 @@ time curl http://localhost:5000/api/projects
 5. **Expected:** Impressed with portfolio!
 
 ### Scenario 2: Recruiter
+
 1. Visit portfolio
 2. Click project links
 3. Check GitHub
@@ -360,6 +398,7 @@ time curl http://localhost:5000/api/projects
 5. **Expected:** All links work, easy to contact
 
 ### Scenario 3: Mobile User
+
 1. Visit on phone
 2. Navigate sections
 3. Submit contact form
@@ -372,6 +411,7 @@ time curl http://localhost:5000/api/projects
 ### Before Deploying
 
 **Checklist:**
+
 - [ ] All environment variables configured
 - [ ] Database connection string correct
 - [ ] CORS URLs updated
@@ -383,6 +423,7 @@ time curl http://localhost:5000/api/projects
 ### Post-Deployment
 
 **Verify:**
+
 - [ ] Frontend accessible at deployment URL
 - [ ] Backend API responding
 - [ ] Database connected
@@ -397,9 +438,11 @@ time curl http://localhost:5000/api/projects
 
 ```markdown
 ## Test Date: [Date]
+
 ## Tested By: [Your Name]
 
 ### Frontend
+
 - [ ] Loads without errors
 - [ ] All sections accessible
 - [ ] Navigation working
@@ -408,6 +451,7 @@ time curl http://localhost:5000/api/projects
 - [ ] Links work
 
 ### Backend
+
 - [ ] Server running
 - [ ] Database connected
 - [ ] API endpoints respond
@@ -415,6 +459,7 @@ time curl http://localhost:5000/api/projects
 - [ ] Validation working
 
 ### Database
+
 - [ ] Data persists
 - [ ] Queries fast
 - [ ] Indexes working
@@ -422,9 +467,11 @@ time curl http://localhost:5000/api/projects
 ### Overall Status: ✅ PASS / ❌ FAIL
 
 ### Issues Found:
+
 (List any bugs or issues)
 
 ### Notes:
+
 (Additional observations)
 ```
 
@@ -433,12 +480,14 @@ time curl http://localhost:5000/api/projects
 ## Continuous Testing
 
 ### Weekly Checks
+
 - [ ] All API endpoints working
 - [ ] Database healthy
 - [ ] No memory leaks
 - [ ] Performance metrics stable
 
 ### Monthly Tasks
+
 - [ ] Update dependencies
 - [ ] Review logs
 - [ ] Security audit
@@ -448,26 +497,28 @@ time curl http://localhost:5000/api/projects
 
 ## Common Test Failures & Solutions
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| 404 errors | Backend not running | Start backend server |
-| CORS error | Frontend URL mismatch | Update FRONTEND_URL |
-| Connection timeout | MongoDB down | Check MongoDB Atlas |
-| Form not submitting | Validation error | Check console for details |
-| Styling broken | CSS not loaded | Clear browser cache |
-| Blank page | React error | Check browser console |
+| Issue               | Cause                 | Solution                  |
+| ------------------- | --------------------- | ------------------------- |
+| 404 errors          | Backend not running   | Start backend server      |
+| CORS error          | Frontend URL mismatch | Update FRONTEND_URL       |
+| Connection timeout  | MongoDB down          | Check MongoDB Atlas       |
+| Form not submitting | Validation error      | Check console for details |
+| Styling broken      | CSS not loaded        | Clear browser cache       |
+| Blank page          | React error           | Check browser console     |
 
 ---
 
 ## Performance Benchmarks
 
 ### Target Metrics
+
 - Page Load: < 2 seconds
 - API Response: < 100ms
 - Lighthouse Score: > 80
 - Mobile Score: > 70
 
 ### Current Performance
+
 - Frontend: [Test and record]
 - Backend: [Test and record]
 - Database: [Test and record]

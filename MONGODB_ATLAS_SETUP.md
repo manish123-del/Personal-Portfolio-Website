@@ -38,6 +38,7 @@
 3. Choose **"Connect your application"**
 4. Select **Node.js** and copy the connection string
 5. It will look like:
+
 ```
 mongodb+srv://portfolio_user:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/portfolio?retryWrites=true&w=majority
 ```
@@ -61,11 +62,13 @@ FRONTEND_URL=http://localhost:3000
 ## Step 7: Test Connection
 
 Run this in backend folder:
+
 ```powershell
 npm start
 ```
 
 You should see:
+
 ```
 ✅ Server running on port 5000
 MongoDB connected: cluster0...
@@ -84,13 +87,16 @@ Your database is FREE forever on MongoDB Atlas! 🎉
 ## Troubleshooting
 
 ### Still getting connection error?
+
 1. Check the password is correct (no spaces, special chars properly escaped)
 2. Verify IP is whitelisted
 3. Try waiting 5 minutes for changes to propagate
 4. Check your internet connection
 
 ### Connection string has special characters?
+
 If your password has `@` or `!`, encode them:
+
 - `@` → `%40`
 - `!` → `%21`
 - `:` → `%3A`

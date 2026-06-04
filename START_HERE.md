@@ -50,6 +50,7 @@ npm start
 ```
 
 **You should see:**
+
 ```
 ✅ Server running on port 5000
 🌍 Environment: development
@@ -90,17 +91,21 @@ Visit: `http://localhost:3000`
 ## 🧪 Quick Tests
 
 ### Test 1: View Projects
+
 - You should see sample projects displayed
 
 ### Test 2: View Skills
+
 - Scroll down to see skills organized by category
 
 ### Test 3: Submit Contact Form
+
 - Fill out the form
 - Click "Send Message"
 - You should see a success message
 
 ### Test 4: Check Backend
+
 - Visit `http://localhost:5000/api/health`
 - You should see: `{"success":true,"message":"Server is running"}`
 
@@ -109,20 +114,25 @@ Visit: `http://localhost:3000`
 ## 🎨 Next: Customize Your Portfolio
 
 ### Add Your Name
+
 Edit: `frontend/src/components/Hero.js`
 
 Change:
+
 ```javascript
 <h1>Hi, I'm a Full Stack Developer</h1>
 ```
 
 To:
+
 ```javascript
 <h1>Hi, I'm [Your Name]</h1>
 ```
 
 ### Add Your Projects
+
 **Option 1: Use MongoDB Atlas GUI**
+
 1. Go to MongoDB Atlas
 2. Go to Collections
 3. Find `projects`
@@ -130,6 +140,7 @@ To:
 5. Fill in project details
 
 **Option 2: Use API (Advanced)**
+
 ```powershell
 curl -X POST http://localhost:5000/api/projects `
   -H "Content-Type: application/json" `
@@ -142,13 +153,15 @@ curl -X POST http://localhost:5000/api/projects `
 ```
 
 ### Update Colors
+
 Edit: `frontend/src/index.css`
 
 Look for `:root {` and change:
+
 ```css
---primary-color: #2563eb;     /* Change this blue */
---accent-color: #dc2626;       /* Change this red */
---text-dark: #1f2937;          /* Change this dark color */
+--primary-color: #2563eb; /* Change this blue */
+--accent-color: #dc2626; /* Change this red */
+--text-dark: #1f2937; /* Change this dark color */
 ```
 
 ---
@@ -158,6 +171,7 @@ Look for `:root {` and change:
 Read: `DEPLOYMENT_GUIDE.md` in the main folder
 
 It has step-by-step instructions for:
+
 - Deploying to Heroku (Backend)
 - Deploying to Vercel (Frontend)
 - Setting up MongoDB Atlas
@@ -168,28 +182,37 @@ It has step-by-step instructions for:
 ## 🆘 Troubleshooting
 
 ### Issue: Backend won't start
+
 ```
 Error: ENOENT: no such file or directory
 ```
+
 **Solution:** Make sure `.env` file exists in `backend` folder
 
 ### Issue: MongoDB connection error
+
 ```
 Error: MongoError: connect ECONNREFUSED
 ```
-**Solution:** 
+
+**Solution:**
+
 1. Check MongoDB URI in `.env`
 2. Verify IP is whitelisted in MongoDB Atlas
 3. Verify username/password are correct
 
 ### Issue: Frontend shows "Failed to load projects"
+
 **Solution:**
+
 1. Make sure backend is running (`npm start` in backend folder)
 2. Check browser console (F12) for error details
 3. Verify `REACT_APP_API_URL` in `frontend/.env`
 
 ### Issue: Port already in use
-**Solution:** 
+
+**Solution:**
+
 ```powershell
 # Kill the process using port 5000
 netstat -ano | findstr :5000
@@ -197,7 +220,9 @@ taskkill /PID [PID_NUMBER] /F
 ```
 
 ### Issue: npm install fails
+
 **Solution:**
+
 ```powershell
 npm cache clean --force
 rm -r node_modules
@@ -246,6 +271,7 @@ Now that it's running, explore these files for more info:
 ## 🎓 What to Show Your HR Manager
 
 ### Live Demo
+
 1. Show the website working locally
 2. Navigate through projects
 3. Show skills section
@@ -253,12 +279,14 @@ Now that it's running, explore these files for more info:
 5. Show the message in database
 
 ### Code
+
 1. Show the clean, organized code structure
 2. Explain the backend API
 3. Show the database setup
 4. Mention the documentation provided
 
 ### Deployment
+
 1. Show deployment instructions
 2. Mention multiple platform support
 3. Explain the CI/CD readiness

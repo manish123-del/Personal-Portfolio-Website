@@ -3,11 +3,13 @@
 Complete API reference for the Portfolio Backend
 
 ## Base URL
+
 ```
 http://localhost:5000/api
 ```
 
 ## Authentication
+
 Currently, public endpoints don't require authentication. Admin endpoints should implement JWT authentication in production.
 
 ---
@@ -15,11 +17,13 @@ Currently, public endpoints don't require authentication. Admin endpoints should
 ## Projects Endpoints
 
 ### Get All Projects
+
 ```
 GET /projects
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -41,14 +45,17 @@ GET /projects
 ```
 
 ### Get Single Project
+
 ```
 GET /projects/:id
 ```
 
 **Parameters:**
+
 - `id` (string, required) - Project ID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -57,11 +64,13 @@ GET /projects/:id
 ```
 
 ### Create Project
+
 ```
 POST /projects
 ```
 
 **Body:**
+
 ```json
 {
   "title": "New Project",
@@ -78,6 +87,7 @@ POST /projects
 **Required Fields:** `title`, `description`
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -86,16 +96,19 @@ POST /projects
 ```
 
 ### Update Project
+
 ```
 PUT /projects/:id
 ```
 
 **Parameters:**
+
 - `id` (string, required) - Project ID
 
 **Body:** Any fields to update
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -104,14 +117,17 @@ PUT /projects/:id
 ```
 
 ### Delete Project
+
 ```
 DELETE /projects/:id
 ```
 
 **Parameters:**
+
 - `id` (string, required) - Project ID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -124,11 +140,13 @@ DELETE /projects/:id
 ## Skills Endpoints
 
 ### Get All Skills
+
 ```
 GET /skills
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -146,15 +164,18 @@ GET /skills
 ```
 
 ### Get Skills by Category
+
 ```
 GET /skills/category/:category
 ```
 
 **Parameters:**
+
 - `category` (string, required) - Skill category
   - Valid values: `Frontend`, `Backend`, `Database`, `Tools`, `Languages`, `Other`
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -163,11 +184,13 @@ GET /skills/category/:category
 ```
 
 ### Create Skill
+
 ```
 POST /skills
 ```
 
 **Body:**
+
 ```json
 {
   "name": "React.js",
@@ -182,6 +205,7 @@ POST /skills
 **Proficiency Levels:** `Beginner`, `Intermediate`, `Advanced`, `Expert`
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -190,14 +214,17 @@ POST /skills
 ```
 
 ### Update Skill
+
 ```
 PUT /skills/:id
 ```
 
 **Parameters:**
+
 - `id` (string, required) - Skill ID
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -206,11 +233,13 @@ PUT /skills/:id
 ```
 
 ### Delete Skill
+
 ```
 DELETE /skills/:id
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -223,11 +252,13 @@ DELETE /skills/:id
 ## Contact Endpoints
 
 ### Submit Contact Form
+
 ```
 POST /contact
 ```
 
 **Body:**
+
 ```json
 {
   "name": "John Doe",
@@ -240,6 +271,7 @@ POST /contact
 **Required Fields:** `name`, `email`, `subject`, `message`
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -257,11 +289,13 @@ POST /contact
 ```
 
 ### Get All Contact Messages (Admin)
+
 ```
 GET /contact
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -270,14 +304,17 @@ GET /contact
 ```
 
 ### Update Contact Status (Admin)
+
 ```
 PUT /contact/:id
 ```
 
 **Parameters:**
+
 - `id` (string, required) - Contact message ID
 
 **Body:**
+
 ```json
 {
   "status": "Read"
@@ -287,6 +324,7 @@ PUT /contact/:id
 **Status Values:** `New`, `Read`, `Replied`
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -295,11 +333,13 @@ PUT /contact/:id
 ```
 
 ### Delete Contact Message (Admin)
+
 ```
 DELETE /contact/:id
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -312,11 +352,13 @@ DELETE /contact/:id
 ## Health Check
 
 ### Server Status
+
 ```
 GET /health
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -339,6 +381,7 @@ All error responses follow this format:
 ```
 
 ### Common Status Codes
+
 - `200` - OK
 - `201` - Created
 - `400` - Bad Request
@@ -352,11 +395,13 @@ All error responses follow this format:
 ### Using cURL
 
 **Get all projects:**
+
 ```bash
 curl http://localhost:5000/api/projects
 ```
 
 **Create a project:**
+
 ```bash
 curl -X POST http://localhost:5000/api/projects \
   -H "Content-Type: application/json" \
@@ -367,6 +412,7 @@ curl -X POST http://localhost:5000/api/projects \
 ```
 
 **Submit contact form:**
+
 ```bash
 curl -X POST http://localhost:5000/api/contact \
   -H "Content-Type: application/json" \
@@ -381,9 +427,9 @@ curl -X POST http://localhost:5000/api/contact \
 ### Using JavaScript/Axios
 
 ```javascript
-import axios from 'axios';
+import axios from "axios";
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = "http://localhost:5000/api";
 
 // Get projects
 const response = await axios.get(`${API_URL}/projects`);
@@ -391,17 +437,17 @@ console.log(response.data);
 
 // Create project
 const newProject = await axios.post(`${API_URL}/projects`, {
-  title: 'My Project',
-  description: 'A cool project'
+  title: "My Project",
+  description: "A cool project",
 });
 console.log(newProject.data);
 
 // Contact form
 await axios.post(`${API_URL}/contact`, {
-  name: 'John',
-  email: 'john@example.com',
-  subject: 'Hello',
-  message: 'I want to work with you'
+  name: "John",
+  email: "john@example.com",
+  subject: "Hello",
+  message: "I want to work with you",
 });
 ```
 
